@@ -1,0 +1,124 @@
+name,type,elevation,eruptions,country
+Kilauea,Shield,1222,95,USA
+Etna,Stratovolcano,3330,85,Italy
+Piton de la Fournaise,Shield,2631,71,France
+Stromboli,Stratovolcano,924,62,Italy
+Sakurajima,Stratovolcano,1117,58,Japan
+Yasur,Stratovolcano,361,55,Vanuatu
+Semeru,Stratovolcano,3657,52,Indonesia
+Merapi,Stratovolcano,2910,48,Indonesia
+Santiaguito,Stratovolcano,2500,46,Guatemala
+Arenal,Stratovolcano,1657,40,Costa Rica
+Popocatepetl,Stratovolcano,5426,37,Mexico
+Tungurahua,Stratovolcano,5023,35,Ecuador
+Mauna Loa,Shield,4169,34,USA
+Ruapehu,Stratovolcano,2797,32,New Zealand
+Colima,Stratovolcano,3860,31,Mexico
+Ulawun,Stratovolcano,2334,29,Papua New Guinea
+Krakatau,Caldera,813,28,Indonesia
+Soufriere Hills,Stratovolcano,1050,26,Montserrat
+Galeras,Stratovolcano,4276,26,Colombia
+Mayon,Stratovolcano,2462,25,Philippines
+Nyiragongo,Stratovolcano,3470,24,DR Congo
+Erta Ale,Shield,613,24,Ethiopia
+Mt St Helens,Stratovolcano,2549,23,USA
+Pinatubo,Stratovolcano,1486,20,Philippines
+Sinabung,Stratovolcano,2460,19,Indonesia
+Fuego,Stratovolcano,3763,19,Guatemala
+Pacaya,Stratovolcano,2552,18,Guatemala
+Klyuchevskoy,Stratovolcano,4750,15,Russia
+Long Valley Caldera,Caldera,3390,3,USA
+Yellowstone,Caldera,2805,2,USA
+Aira,Caldera,1117,14,Japan
+Okmok,Caldera,1073,8,USA
+Grímsvötn,Caldera,1725,7,Iceland
+Katla,Caldera,1512,4,Iceland
+Bárðarbunga,Caldera,2009,5,Iceland
+Askja,Caldera,1516,4,Iceland
+Krafla,Caldera,800,4,Iceland
+Nyamuragira,Shield,3058,20,DR Congo
+Karthala,Shield,2361,12,Comoros
+Fernandina,Shield,1476,14,Ecuador
+Cerro Azul,Shield,1640,8,Ecuador
+Wolf,Shield,1707,6,Ecuador
+Sierra Negra,Shield,1124,5,Ecuador
+Ambae,Shield,1496,7,Vanuatu
+Loihi,Shield,-975,3,USA
+Hualalai,Shield,2521,2,USA
+Lanzarote,Shield,670,2,Spain
+Ebeko,Other,1156,18,Russia
+Dukono,Stratovolcano,1335,22,Indonesia
+Karangetang,Stratovolcano,1784,16,Indonesia
+Anak Krakatau,Stratovolcano,305,22,Indonesia
+Ambrym,Caldera,1334,18,Vanuatu
+Bagana,Other,1750,14,Papua New Guinea
+Langila,Stratovolcano,1330,12,Papua New Guinea
+Manam,Stratovolcano,1807,11,Papua New Guinea
+Reventador,Stratovolcano,3562,12,Ecuador
+Sangay,Stratovolcano,5230,15,Ecuador
+Cotopaxi,Stratovolcano,5897,9,Ecuador
+Villarrica,Stratovolcano,2847,18,Chile
+Llaima,Stratovolcano,3125,11,Chile
+Ol Doinyo Lengai,Stratovolcano,2878,11,Tanzania
+Sheveluch,Stratovolcano,3283,11,Russia
+Bezymianny,Stratovolcano,2882,14,Russia
+Karymsky,Stratovolcano,1536,11,Russia
+Masaya,Caldera,635,9,Nicaragua
+Cerro Negro,Other,728,11,Nicaragua
+Izalco,Stratovolcano,1950,13,El Salvador
+Bromo,Other,2329,14,Indonesia
+Agung,Stratovolcano,3031,5,Indonesia
+Rinjani,Stratovolcano,3726,6,Indonesia
+Kerinci,Stratovolcano,3800,5,Indonesia
+Hekla,Other,1491,6,Iceland
+Eyjafjallajokull,Stratovolcano,1651,3,Iceland
+Copahue,Stratovolcano,2965,7,Argentina
+Nevado del Ruiz,Stratovolcano,5321,8,Colombia
+Poas,Stratovolcano,2708,11,Costa Rica
+Rincon de la Vieja,Stratovolcano,1916,8,Costa Rica
+Turrialba,Stratovolcano,3340,5,Costa Rica
+Irazú,Stratovolcano,3432,5,Costa Rica
+Fogo,Stratovolcano,2829,5,Cape Verde
+Teide,Stratovolcano,3718,2,Spain
+Vesuvius,Stratovolcano,1281,2,Italy
+Cameroon,Stratovolcano,4095,5,Cameroon
+Taal,Caldera,311,16,Philippines
+Rabaul,Caldera,688,17,Papua New Guinea
+Izu-Oshima,Stratovolcano,758,17,Japan
+White Island,Stratovolcano,321,15,New Zealand
+Galunggung,Stratovolcano,2168,4,Indonesia
+Piton de la Fournaise II,Shield,2195,8,France
+Unzen,Stratovolcano,1359,21,Japan
+Hudson,Caldera,1905,5,Chile
+Calbuco,Stratovolcano,2003,6,Chile
+Puyehue,Caldera,2236,4,Chile
+Banda Api,Caldera,596,5,Indonesia
+Batur,Caldera,1717,8,Indonesia
+Kavachi,Other,-20,10,Solomon Islands
+Kick em Jenny,Other,-185,12,Grenada
+Tinakula,Stratovolcano,796,7,Solomon Islands
+Lopevi,Stratovolcano,1413,8,Vanuatu
+Santorini,Caldera,367,4,Greece
+Soufriere SVG,Stratovolcano,1234,3,St Vincent
+Montagne Pelee,Stratovolcano,1397,4,Martinique
+Santa Ana,Stratovolcano,2381,4,El Salvador
+Concepcion,Stratovolcano,1700,7,Nicaragua
+Momotombo,Stratovolcano,1297,5,Nicaragua
+Colima II,Stratovolcano,3820,8,Mexico
+Pavlof,Stratovolcano,2519,13,USA
+Cleveland,Stratovolcano,1730,10,USA
+Veniaminof,Stratovolcano,2507,12,USA
+Redoubt,Stratovolcano,3108,7,USA
+Spurr,Stratovolcano,3374,6,USA
+Augustine,Stratovolcano,1252,7,USA
+Pagan,Stratovolcano,570,6,N Mariana Islands
+Raung,Stratovolcano,3332,5,Indonesia
+Ijen,Stratovolcano,2368,6,Indonesia
+Soputan,Stratovolcano,1784,9,Indonesia
+Lokon-Empung,Stratovolcano,1580,10,Indonesia
+Ibu,Stratovolcano,1325,14,Indonesia
+Ruang,Stratovolcano,725,7,Indonesia
+Marapi,Stratovolcano,2891,6,Indonesia
+Dieng,Other,2565,7,Indonesia
+Santa Maria,Stratovolcano,3772,5,Guatemala
+Fuego II,Stratovolcano,3700,11,Guatemala

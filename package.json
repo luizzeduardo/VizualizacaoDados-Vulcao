@@ -1,0 +1,26 @@
+{
+  "name": "volcano-redesign",
+  "version": "1.0.0",
+  "description": "Redesign de Visualização - Vulcões desde Krakatoa | Framework Tamara Munzner",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "@duckdb/duckdb-wasm": "1.29.0",
+    "d3": "7.9.0"
+  },
+  "keywords": [
+    "d3",
+    "duckdb",
+    "visualization",
+    "volcanoes",
+    "munzner"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

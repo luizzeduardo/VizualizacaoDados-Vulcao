@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redesign de Visualização - Vulcões desde Krakatoa | Tamara Munzner Framework</title>
+
+  <!--
+    +--------------------------------------------------------------------------+
+    |  TRABALHO ACADÊMICO - REDESIGN DE VISUALIZAÇÃO v2                        |
+    |  Disciplina: Sistemas de Informação                                      |
+    |  Framework: Tamara Munzner - Visualization Analysis and Design (2014)    |
+    |  Visualização original: Axios / Lazaro Gamio (2018)                      |
+    |  Fonte dos dados: Smithsonian Institution - Global Volcanism Program     |
+    +--------------------------------------------------------------------------+
+  -->
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="header-inner">
+      <div>
+        <div class="header-badge">Framework de Munzner</div>
+        <h1 class="header-title">Redesign de Visualização: Vulcões desde Krakatoa</h1>
+        <p class="header-sub">
+          Análise crítica e reconstrução do gráfico da Axios (2018) com base no
+          <em>Ranking de Eficácia de Canais</em> de Tamara Munzner.
+          Dados: <a href="https://volcano.si.edu/" target="_blank" rel="noopener">Global Volcanism Program - Smithsonian Institution</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="munzner-panel">
+    <div class="munzner-grid">
+
+      <article class="munzner-card what">
+        <div class="card-label">What - Dados</div>
+        <h2 class="card-title">Dataset &amp; Atributos</h2>
+        <p>Dataset tabular extraído do <strong>Global Volcanism Program</strong> (~120 vulcões). Atributos codificados:</p>
+        <ul>
+          <li><strong>Tipo de Vulcão</strong> → Atributo <em>Categórico (Nominal)</em></li>
+          <li><strong>Elevação (m)</strong> → Atributo <em>Quantitativo</em></li>
+          <li><strong>N.º de Erupções</strong> → Atributo <em>Quantitativo</em></li>
+        </ul>
+        <p class="card-note">Transformação: normalização de tipos e agregação por vulcão via <code>GROUP BY</code> no DuckDB-WASM.</p>
+      </article>
+
+      <article class="munzner-card why">
+        <div class="card-label">Why - Tarefa</div>
+        <h2 class="card-title">Falha da Visualização Original</h2>
+        <p>A tarefa pretendida é <strong>comparar</strong> vulcões por frequência e altitude. Ela falha porque:</p>
+        <ul>
+          <li>Compara <strong>áreas de formas distintas</strong> - impossível pela Lei de Stevens</li>
+          <li>Usa <strong>gradiente de cor</strong> para dado quantitativo - precisão mínima</li>
+          <li><strong>Desperdiça</strong> o canal de posição espacial (canal #1 de Munzner)</li>
+        </ul>
+      </article>
+
+      <article class="munzner-card how">
+        <div class="card-label">How - Design</div>
+        <h2 class="card-title">Solução pelo Ranking de Munzner</h2>
+        <p>Cada atributo é mapeado ao canal mais eficaz disponível:</p>
+        <ul>
+          <li><strong>Eixo Y</strong> → Elevação (<em>posição espacial</em>, canal #1)</li>
+          <li><strong>Eixo X</strong> → Erupções (<em>posição espacial</em>, canal #1)</li>
+          <li><strong>Matiz + Forma</strong> → Tipo de Vulcão (<em>redundância visual, acessível a daltônicos</em>)</li>
+          <li><strong>Forma uniforme por tipo</strong> → elimina distorção de área</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <main class="split-screen">
+
+    <!-- LADO ESQUERDO - Visualização Original -->
+    <section class="panel panel-original">
+      <div class="panel-header">
+        <span class="panel-badge original-badge">Original - Axios (2018)</span>
+        <h2 class="panel-title">Every Volcano That Erupted Since Krakatoa</h2>
+        <p class="panel-meta">Lazaro Gamio · Data: Smithsonian Institution GVP</p>
+      </div>
+
+      <div class="original-img-wrapper">
+        <img
+          id="originalImage"
+          src="original.png"
+          alt="Gráfico original da Axios - Every Volcano That Erupted Since Krakatoa"
+          onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex';"
+        />
+        <div id="imgFallback" class="img-fallback">
+          <div class="fallback-inner">
+            <div class="fallback-icon">🌋</div>
+            <p class="fallback-title">Imagem Original (Axios, 2018)</p>
+            <p class="fallback-desc">
+              Coloque o arquivo <code>original.png</code> na mesma pasta.<br/>
+              Disponível em: <a href="https://graphics.axios.com/2018-05-31-volcanoes/fallbacks/2018-05-31-volcanoes-fallback.png" target="_blank" rel="noopener">graphics.axios.com</a>
+            </p>
+            <div class="fallback-problems">
+              <div class="problem-tag">⚠ Área × Formas distintas</div>
+              <div class="problem-tag">⚠ Gradiente para dados quantitativos</div>
+              <div class="problem-tag">⚠ Posição espacial desperdiçada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-annotations">
+        <h3 class="annotation-heading">Problemas Identificados (Munzner)</h3>
+        <div class="annotation-list">
+          <div class="annotation-item">
+            <span class="annotation-num">1</span>
+            <div>
+              <strong>Canal de Área × Formas</strong>
+              <p>Comparar triângulos, círculos e losangos de tamanhos diferentes viola a Lei de Potência de Stevens - humanos não conseguem estimar áreas de formas distintas com precisão.</p>
+            </div>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-num">2</span>
+            <div>
+              <strong>Saturação de Cor para Dado Quantitativo</strong>
+              <p>Saturação/luminância é o penúltimo canal em eficácia para dados quantitativos. Diferenciar tons de vermelho para inferir contagens é praticamente impossível.</p>
+            </div>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-num">3</span>
+            <div>
+              <strong>Posição Espacial Desperdiçada</strong>
+              <p>O canal mais eficaz (posição em escala comum, eixos X/Y) foi sacrificado em prol de um layout estético tipo <em>beeswarm</em>, eliminando toda a precisão matemática.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LADO DIREITO - Redesign com D3 + DuckDB -->
+    <section class="panel panel-redesign">
+      <div class="panel-header">
+        <span class="panel-badge redesign-badge">Redesign - D3.js + DuckDB-WASM</span>
+        <h2 class="panel-title">Scatterplot com Densidade, Formas e Histogramas Marginais</h2>
+        <p class="panel-meta">Baseado no Ranking de Eficácia de Canais de Munzner (2014)</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-left">
+          <span class="controls-label">Filtrar por tipo:</span>
+          <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-type="all">Todos</button>
+            <button class="filter-btn" data-type="Stratovolcano">Estratovulcão</button>
+            <button class="filter-btn" data-type="Shield">Escudo</button>
+            <button class="filter-btn" data-type="Caldera">Caldeira</button>
+            <button class="filter-btn" data-type="Other">Outro</button>
+          </div>
+        </div>
+        <div class="controls-right">
+          <button id="fullscreenBtn" class="fs-btn" title="Tela cheia" aria-label="Expandir gráfico em tela cheia">⛶</button>
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Inicializando DuckDB...</span>
+        </div>
+      </div>
+
+      <div class="legend-bar" id="legendBar" aria-label="Legenda de tipos de vulcão"></div>
+
+      <div class="chart-wrapper" id="chartWrapper">
+        <div class="loading-state" id="loadingState">
+          <div class="loading-spinner"></div>
+          <p>Carregando DuckDB-WASM e executando query SQL...</p>
+        </div>
+        <svg id="scatterSvg" aria-label="Scatterplot de vulcões - Erupções vs Elevação" role="img"></svg>
+
+        <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true">
+          <div class="tooltip-name" id="ttName"></div>
+          <div class="tooltip-body">
+            <div class="tooltip-row">
+              <span class="tt-label">Tipo</span>
+              <span class="tt-value" id="ttType"></span>
+            </div>
+            <div class="tooltip-row">
+              <span class="tt-label">Erupções</span>
+              <span class="tt-value" id="ttErup"></span>
+            </div>
+            <div class="tooltip-row">
+              <span class="tt-label">Elevação</span>
+              <span class="tt-value" id="ttElev"></span>
+            </div>
+            <div class="tooltip-row">
+              <span class="tt-label">País</span>
+              <span class="tt-value" id="ttCountry"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- Resumo de distribuição (mediana + IQR) -->
+      <div class="dist-summary" id="distSummary"></div>
+
+      <div class="chart-footnote">
+        <strong>Justificativa (Munzner, 2014):</strong>
+        Eixo Y e Eixo X usam <em>posição em escala comum</em> - canal #1 para dados quantitativos.
+        <strong>Matiz + forma</strong> diferencia os tipos com redundância visual acessível a daltônicos.
+        Contornos de densidade KDE revelam concentrações ocultas pelo overplotting.
+        Histogramas marginais evidenciam a distribuição assimétrica. Estatísticas robustas (mediana, IQR).
+        Dados via <strong>DuckDB-WASM</strong> com SQL puro.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <span>Dados: Smithsonian Institution - Global Volcanism Program</span>
+      <span>Referência: MUNZNER, Tamara. <em>Visualization Analysis and Design</em>. CRC Press, 2014.</span>
+      <span>Implementação: D3.js v7 + DuckDB-WASM 1.29</span>
+    </div>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
